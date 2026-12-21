@@ -1,44 +1,46 @@
-# Terraform + Atmos 学习 repo
+# Terraform + Atmos Learning Repo
 
-这是我自己的 Terraform 学习 repo。前 11 课只用 `local` provider，不会在云端创建任何东西。第 12 和 13 课需要本机装有 `atmos`。
+My personal repo for learning Terraform and Atmos, one lesson at a time.
 
-## 怎么学
+Lessons 1–11 use only the `local` provider, so nothing is created in any cloud. Lessons 12 and 13 need `atmos` installed locally.
 
-每一课有三样东西：
+## How to learn
 
-| 文件 | 用途 |
+Each lesson has three things:
+
+| File | Purpose |
 |---|---|
-| `lecture.md` | 讲义：先读这个，用中文讲清楚概念 |
-| `slides.md` | 幻灯片：复习用 |
-| `main.tf`（或 `atmos.yaml` + `components/` + `stacks/`） | 代码：读完讲义再看 |
+| `lecture.md` | Lecture notes: read this first. Concepts explained in Chinese. |
+| `slides.md` | Slides for review (Marp format). |
+| `main.tf` (or `atmos.yaml` + `components/` + `stacks/`) | The code. Read it after the lecture. |
 
-**学习顺序**：讲义 → slides → 代码 → 动手练习 → 小测验
+**Order:** lecture → slides → code → hands-on exercises → quiz.
 
-每课是一个独立文件夹，按数字顺序做。
+Each lesson is its own folder. Work through them in numeric order.
 
-## 课程目录
+## Lesson index
 
-| 课 | 文件夹 | 主题 |
+| Lesson | Folder | Topic |
 |---|---|---|
-| 1 | lessons/01_blocks | Block 和 Argument |
-| 2 | lessons/02_variables | 变量、类型、locals |
-| 3 | lessons/03_interpolation | 字符串插值和引用 |
-| 4 | lessons/04_conditionals | 条件判断 `? :` |
-| 5 | lessons/05_loops | 循环 count 和 for_each |
-| 6 | lessons/06_for_expressions | for 表达式和 output |
-| 7 | lessons/07_state | State 状态文件、改名和 moved 块 |
-| 7b | lessons/07b_why_state | 为什么需要账本（四个实验） |
-| 8 | lessons/08_versions | 版本约束和锁文件 |
-| 9 | lessons/09_modules | Module（模块） |
-| 10 | lessons/10_read_plan | 读懂 plan 的输出 |
-| 11 | lessons/11_remote_state | 远程 State 和加锁（概念） |
-| 12 | lessons/12_atmos_structure | Atmos 目录结构和运行 |
-| 13 | lessons/13_atmos_stacks | Atmos stack 继承和覆盖 |
+| 1 | lessons/01_blocks | Blocks and arguments |
+| 2 | lessons/02_variables | Variables, types, locals |
+| 3 | lessons/03_interpolation | String interpolation and references |
+| 4 | lessons/04_conditionals | Conditionals with `? :` |
+| 5 | lessons/05_loops | Loops with `count` and `for_each` |
+| 6 | lessons/06_for_expressions | `for` expressions and outputs |
+| 7 | lessons/07_state | State file, renaming, and `moved` blocks |
+| 7b | lessons/07b_why_state | Why state is needed (four experiments) |
+| 8 | lessons/08_versions | Version constraints and the lock file |
+| 9 | lessons/09_modules | Modules |
+| 10 | lessons/10_read_plan | Reading plan output |
+| 11 | lessons/11_remote_state | Remote state and locking (conceptual) |
+| 12 | lessons/12_atmos_structure | Atmos directory structure and running it |
+| 13 | lessons/13_atmos_stacks | Atmos stack inheritance and overrides |
 
-## 看 slides 的方法
+## Viewing the slides
 
-`slides.md` 是 Marp 格式。在 VS Code 里安装 Marp 插件，打开文件，点预览即可。没有插件也可以直接当普通 Markdown 阅读。
+`slides.md` uses Marp format. In VS Code, install the Marp extension, open the file, and click Preview. You can also read it as plain Markdown without the extension.
 
-## 旧草稿
+## Old drafts
 
-`old-drafts/` 是第一版的代码，可以忽略，或者以后手动删掉。
+`old-drafts/` holds the first version of the lesson code. You can ignore it or delete it later.
