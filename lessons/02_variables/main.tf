@@ -31,6 +31,6 @@ terraform {
 }
 
 resource "local_file" "config_summary" {
-  filename = "${path.module}/out/summary.txt"
+  filename = "${path.module}/out/summary.txt" // ${path.module} is the current module's directory, for example: /Users/lip2/code/terraform-atmos-learning/lessons/02_variables
   content  = "${var.greeting} from ${local.env_name}. Keep logs for ${var.retention_days} days."
 }
