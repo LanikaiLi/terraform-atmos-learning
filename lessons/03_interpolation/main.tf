@@ -17,6 +17,6 @@ resource "local_file" "summary" {
 }
 
 resource "local_file" "copy_of_summary" {
-  filename = "${path.module}/out/copy-of-${basename(local_file.summary.filename)}"
-  content  = local_file.summary.content
+  filename = "${path.module}/out/copy-of-xxx.txt"
+  content  = "a test to remove dependency on local_file.summary"
 }
