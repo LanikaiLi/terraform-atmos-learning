@@ -27,7 +27,8 @@ variable "tags" {
 }
 
 locals {
-  env_name = "dev"
+  env_name    = "dev"
+  owner_upper = upper(var.tags["owner"]) // 由 variable 计算出来，外面不能直接传入
 }
 
 terraform {
@@ -40,5 +41,5 @@ terraform {
 
 resource "local_file" "config_summary" {
   filename = "${path.module}/out/summary.txt" // ${path.module} is the current module's directory, for example: /Users/lip2/code/terraform-atmos-learning/lessons/02_variables
-  content  = "${var.greeting} from ${local.env_name}. Keep logs for ${var.retention_days} days. Owner: ${var.tags["owner"]}."
+  content  = "${var.greeting} from ${local.env_name}. Keep logs for ${var.retention_days} days. Owner: ${local.owner_upper}."
 }
