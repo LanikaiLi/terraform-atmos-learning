@@ -44,6 +44,16 @@ copy.content = summary.content;
 
 你**不需要**写先后顺序。这叫做 **dependency graph（依赖图）**。
 
+依赖关系只看代码里的引用，不看书写顺序。`copy_of_summary` 里只要有一处写了 `local_file.summary.xxx`，就会产生依赖。
+
+`terraform plan` 只显示每个资源最后的属性值，不会列出依赖关系。想看依赖关系，可以运行：
+
+```
+terraform graph
+```
+
+输出的是 DOT 格式的文字。箭头从「依赖别人的」指向「被依赖的」，所以 `copy_of_summary -> summary` 表示 `copy_of_summary` 依赖 `summary`，创建顺序正好相反：先建 `summary`，再建 `copy_of_summary`。
+
 ## 常用的内置函数
 
 | 函数 | 作用 | JavaScript 对应 |
@@ -68,13 +78,23 @@ terraform plan
 看 plan 里 `copy_of_summary` 的 `content` 会显示什么。然后：
 
 1. 运行 `terraform plan -var 'env=prod'`，看文件名怎么变
-2. 把 `copy_of_summary` 的 `content` 改成 `"hard-coded"`，再 plan，看它还依赖 `summary` 吗
+2. 把 `copy_of_summary` 的 `content` 和 `filename` 都改成不引用 `local_file.summary` 的固定值，例如：
+
+   ```hcl
+   resource "local_file" "copy_of_summary" {
+     filename = "${path.module}/out/copy-of-hard-coded.txt"
+     content  = "hard-coded"
+   }
+   ```
+
+   然后运行 `terraform graph`，看 `copy_of_summary` 还有没有指向 `summary` 的箭头。`plan` 不会列出依赖关系，所以要用 `graph` 来看。
 
 ## 常见错误
 
 - **忘记 `${ }`**：写成 `"out/summary-var.env.txt"`，文件名会变成字面意思，不是变量的值
 - **写 `local_file.summary.content` 时拼错名字**：名字要和 resource 的第二个标签完全一致
 - **在 `${ }` 里写了不该写的字符**：只放表达式，不要放多余的引号
+- **以为改掉 `content` 就断开依赖**：`filename` 里的 `local_file.summary.filename` 也是引用，只要还有一处引用，依赖就还在
 
 ## 小测验
 
