@@ -1,0 +1,5 @@
+import:
+  - catalog/greeting
+
+vars:
+  stage: prod

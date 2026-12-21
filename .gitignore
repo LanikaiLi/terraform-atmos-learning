@@ -1,0 +1,14 @@
+# Terraform 插件和缓存（相当于 node_modules）
+.terraform/
+
+# State 账本：可能含敏感信息，不要提交
+*.tfstate
+*.tfstate.*
+
+# 练习时生成的文件
+out/
+
+# 可能含有变量值的本地文件
+*.tfvars
+*.tfvars.json
+crash.log

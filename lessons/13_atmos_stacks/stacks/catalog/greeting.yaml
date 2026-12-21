@@ -1,0 +1,5 @@
+components:
+  terraform:
+    greeting_file:
+      vars:
+        greeting: "Default greeting from catalog"

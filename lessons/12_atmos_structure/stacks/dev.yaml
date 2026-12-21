@@ -1,0 +1,8 @@
+vars:
+  stage: dev
+
+components:
+  terraform:
+    greeting_file:
+      vars:
+        greeting: "Hello from dev"

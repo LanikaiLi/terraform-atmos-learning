@@ -1,0 +1,36 @@
+variable "greeting" {
+  type    = string
+  default = "Hello"
+}
+
+variable "retention_days" {
+  type    = number
+  default = 30
+}
+
+variable "enable_logs" {
+  type    = bool
+  default = true
+}
+
+variable "team_members" {
+  type    = list(string)
+  default = ["ana", "ben"]
+}
+
+locals {
+  env_name = "dev"
+}
+
+terraform {
+  required_providers {
+    local = {
+      source = "hashicorp/local"
+    }
+  }
+}
+
+resource "local_file" "config_summary" {
+  filename = "${path.module}/out/summary.txt"
+  content  = "${var.greeting} from ${local.env_name}. Keep logs for ${var.retention_days} days."
+}
