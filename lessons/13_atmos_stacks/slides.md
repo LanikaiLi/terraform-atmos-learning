@@ -4,59 +4,62 @@ theme: default
 paginate: true
 ---
 
-# 第 13 课：Stack 继承和覆盖
+# Lesson 13: Stack Inheritance and Overrides
 
 ---
 
-## Python 类比
+## JavaScript comparison
 
-```python
-dev  = {**DEFAULTS, "greeting": "Hello from dev"}
-prod = {**DEFAULTS}
+```js
+const defaults = { greeting: "Default from catalog" };
+const dev = { ...defaults, greeting: "Hello from dev" };
+const prod = { ...defaults };
 ```
 
 ---
 
-## 三个角色
+## Three roles
 
-- catalog：共同的默认值
-- import：继承
-- stack 里的值：覆盖
-
----
-
-## 目录
-
-- `catalog/`：共同配置，不是 stack
-- `dev.yaml`：继承并覆盖
-- `prod.yaml`：只继承
+- Catalog: shared defaults
+- `import`: inherit them
+- Values in a stack: override them
 
 ---
 
-## 优先级
+## Folder layout
 
-当前文件的值 > import 进来的值
-
----
-
-## 不要猜
-
-运行 plan，比较结果
-
-`atmos terraform plan greeting_file -s dev`
+- `catalog/`: shared config, not a stack
+- `dev.yaml`: imports and overrides
+- `prod.yaml`: imports only
 
 ---
 
-## 为什么这样设计
+## Priority
 
-共同配置只写一次
-
-改一处，所有 stack 都受益
+Values in the current file win over imported values.
 
 ---
 
-## 练习
+## Do not guess
 
-1. 对比 dev 和 prod 的 content
-2. 改 catalog 的默认值，看谁变
-3. 在 prod 里加覆盖，验证优先级
+Run plan and compare:
+
+```
+atmos terraform plan greeting_file -s dev
+atmos terraform plan greeting_file -s prod
+```
+
+---
+
+## Why this design
+
+Shared settings are written once.
+Change them in one place, and all stacks benefit.
+
+---
+
+## Exercise
+
+1. Compare the dev and prod content values
+2. Change the catalog default. Which stack changes?
+3. Add an override to prod. Check priority.

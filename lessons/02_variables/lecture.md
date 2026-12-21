@@ -2,16 +2,17 @@
 
 ## 这节课学什么
 
-- `variable` 是什么，相当于 Python 的什么
+- `variable` 是什么，相当于 JavaScript 的什么
 - Terraform 有哪些类型
 - `locals` 和 `variable` 的区别
 - 变量为什么不能重新赋值
 
-## 先用 Python 类比
+## 先用 JavaScript 类比
 
-```python
-def make_summary(greeting: str = "Hello", retention_days: int = 30):
-    ...
+```js
+function makeSummary(greeting = "Hello", retentionDays = 30) {
+  // ...
+}
 ```
 
 `variable` 就像函数的参数，`default` 就是默认值。
@@ -31,13 +32,13 @@ variable "retention_days" {
 
 ## 常用类型
 
-| Terraform 类型 | Python 对应 | 例子 |
+| Terraform 类型 | JavaScript 对应 | 例子 |
 |---|---|---|
-| `string` | `str` | `"dev"` |
-| `number` | `int` / `float` | `30` |
-| `bool` | `bool` | `true` |
-| `list(string)` | `list[str]` | `["ana", "ben"]` |
-| `map(string)` | `dict[str, str]` | `{ env = "dev" }` |
+| `string` | `string` | `"dev"` |
+| `number` | `number` | `30` |
+| `bool` | `boolean` | `true` |
+| `list(string)` | `string[]` | `["ana", "ben"]` |
+| `map(string)` | `Record<string, string>` | `{ env = "dev" }` |
 
 ## variable 和 locals 的本质区别
 
@@ -55,12 +56,13 @@ locals {
 }
 ```
 
-Python 里相当于函数参数和函数内部的名字：
+在 JavaScript 里，相当于函数参数和函数内部的变量：
 
-```python
-def make_summary(greeting="Hello"):      # variable：调用时可以改
-    env_name = "dev"                     # local：调用方改不了
-    owner_upper = tags["owner"].upper()  # local：也可以由别的值算出来
+```js
+function makeSummary(greeting = "Hello") {       // variable：调用时可以改
+  const envName = "dev";                        // local：调用方改不了
+  const ownerUpper = tags.owner.toUpperCase();  // local：也可以由别的值算出来
+}
 ```
 
 两者都写在文件顶层，各自是一个独立的块，不写在 `resource` 里面。
@@ -79,14 +81,14 @@ def make_summary(greeting="Hello"):      # variable：调用时可以改
 
 ## 最重要的一点：不能重新赋值
 
-Python 里你可以：
+JavaScript 里你可以：
 
-```python
-x = 1
-x = 2
+```js
+let x = 1;
+x = 2;
 ```
 
-Terraform 里**不行**。每个名字只能定义一次。这是 Terraform 和 Python 最大的不同之一。
+Terraform 里**不行**。每个名字只能定义一次。这是 Terraform 和 JavaScript 最大的不同之一。
 
 ## 动手练习
 

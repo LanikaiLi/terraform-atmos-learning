@@ -6,17 +6,17 @@
 - 三个核心位置：`atmos.yaml`、`components/`、`stacks/`
 - 怎么运行 `atmos terraform plan <component> -s <stack>`
 
-## 先用 Python 类比
+## 先用 JavaScript 类比
 
 Terraform 本身只管一个环境。Atmos 负责「同一份代码，在 dev 和 prod 里用不同参数跑」。
 
-```python
-# 代码只写一份
-def greeting_file(stage, greeting): ...
+```js
+// 代码只写一份
+function greetingFile(stage, greeting) { /* ... */ }
 
-# 配置决定每个环境传什么
-dev  = greeting_file(stage="dev",  greeting="Hello from dev")
-prod = greeting_file(stage="prod", greeting="Hello from prod")
+// 配置决定每个环境传什么
+const dev = greetingFile("dev", "Hello from dev");
+const prod = greetingFile("prod", "Hello from prod");
 ```
 
 - **component** = 代码（像那个函数）
@@ -93,5 +93,5 @@ atmos terraform plan greeting_file -s dev
 
 ## 小测验
 
-1. component 和 stack 分别是什么？用 Python 类比说一下。
+1. component 和 stack 分别是什么？用 JavaScript 类比说一下。
 2. `name_pattern: "{stage}"` 的作用是什么？

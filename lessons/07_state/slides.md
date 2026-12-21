@@ -4,57 +4,46 @@ theme: default
 paginate: true
 ---
 
-# 第 7 课：State
+# Lesson 7: State
 
-Terraform 的账本
-
----
-
-## State 是什么
-
-一本账：
-
-代码里的名字 → 真实世界里的东西
-
-Terraform 靠它知道「哪些东西是我建的」
+Terraform's ledger
 
 ---
 
-## 类比：数据库 migration 表
+## What state is
 
-- Django / Alembic 记录「哪些迁移执行过」
-- Terraform state 记录「哪些真实资源存在，ID 是什么」
+A ledger that maps:
 
----
+code name -> real object
 
-## Terraform 比较三样东西
-
-1. 代码里写了什么
-2. state 里记了什么
-3. 真实世界现在是什么
+Terraform uses it to know what it created.
 
 ---
 
-## 查看 state（安全）
+## Migration table analogy
 
-- `terraform state list`：列出名字
-- `terraform show`：看详细属性
-
-学习时只用这两个
+Like a database migrations table.
+It records what has been applied, and to what.
 
 ---
 
-## 改名的陷阱
+## Safe commands
 
-`hello` 改成 `greeting`
-
-Terraform 看到：旧的没了，新的出现了
-
-结果：`-/+` 删除并重建
+- `terraform state list`: list names
+- `terraform show`: show details
 
 ---
 
-## 解决办法：moved 块
+## The rename trap
+
+Rename `hello` to `greeting`.
+
+Terraform sees: old one gone, new one added.
+Result: `-/+` (delete and recreate).
+
+---
+
+## Fix: `moved` block
 
 ```hcl
 moved {
@@ -63,20 +52,20 @@ moved {
 }
 ```
 
-改名记录写在代码里，随 git 提交
+The rename is written in code, so git tracks it.
 
 ---
 
-## 不要手动编辑 state
+## Never edit state by hand
 
-- 结构固定，改错会出问题
-- 可能含有密钥
-- 多人同时改会损坏
+- Its structure is fixed
+- It can contain secrets
+- Two people editing it at once corrupts it
 
 ---
 
-## 练习
+## Exercise
 
-1. `terraform state list` 和 `terraform show`
-2. 改名，看 plan 的 `-/+`
-3. 加 `moved` 块，看 plan 变成 has moved
+1. `terraform state list` and `terraform show`
+2. Rename, check for `-/+`
+3. Add `moved`, check for "has moved"

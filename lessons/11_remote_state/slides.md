@@ -4,51 +4,50 @@ theme: default
 paginate: true
 ---
 
-# 第 11 课：远程 State 和加锁
+# Lesson 11: Remote State and Locking
 
 ---
 
-## 为什么要远程
+## Why remote state
 
-团队里 state 必须大家都能访问
+Teams must share the state.
 
-就像 Git 的远程仓库
-
----
-
-## backend 决定 state 在哪
-
-- `local`：本地文件（练习用）
-- `s3`：团队常用
+Like a Git remote: everyone reads from one shared place.
 
 ---
 
-## key 很重要
+## Backend decides where state lives
 
-key 决定这份 state 叫什么
-
-不同 component、不同环境要用不同 key
-
----
-
-## 为什么要加锁
-
-两个人同时 apply：
-
-后写的会覆盖先写的
-
-state 和真实世界对不上
+- `local`: a file on your machine (practice)
+- `s3`: common in teams
 
 ---
 
-## 在 Atmos 里找什么
+## The key matters
 
-1. 用哪种 backend
-2. key 对应哪个 component 和环境
-3. 有没有锁
+The key names this state file.
+Each component and environment needs its own key.
 
 ---
 
-## 练习
+## Why locking
 
-`terraform state pull` 看 state 从哪里读
+Two people apply at the same time:
+the second write overwrites the first.
+State no longer matches reality.
+
+Locking allows one apply at a time.
+
+---
+
+## What to look for in Atmos
+
+1. Which backend
+2. Which key (component and environment)
+3. Whether locking is enabled
+
+---
+
+## Exercise
+
+`terraform state pull` shows where state is read from.

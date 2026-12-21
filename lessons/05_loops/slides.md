@@ -4,26 +4,25 @@ theme: default
 paginate: true
 ---
 
-# 第 5 课：循环
+# Lesson 5: Loops
 
-count 和 for_each
+`count` and `for_each`
 
 ---
 
-## Terraform 没有 for / while 语句
+## No `for` or `while` statements
 
-只能用两种方式一次创建多份：
+Only two ways to create many things:
 
 - `count`
 - `for_each`
 
 ---
 
-## Python 对应
+## JavaScript comparison
 
-```python
-for team in ["raw", "curated"]:
-    make_file(team)
+```js
+["raw", "curated"].forEach((team) => makeFile(team));
 ```
 
 ```hcl
@@ -32,41 +31,39 @@ for_each = var.teams
 
 ---
 
-## count：按编号
+## `count`: numbered
 
-- `count = 3` 得到 0, 1, 2
-- 用 `count.index` 取编号
-
----
-
-## for_each：按名字
-
-- `each.key`：名字
-- `each.value`：值
+- `count = 3` gives 0, 1, 2
+- `count.index` is the number
 
 ---
 
-## 关键区别
+## `for_each`: named
+
+- `each.key`: the name
+- `each.value`: the value
+
+---
+
+## Key difference
 
 | | count | for_each |
 |---|---|---|
-| 身份 | 编号 | 名字 |
-| 删中间一个 | 后面会连锁重建 | 只影响那一个 |
-| 推荐 | 简单开关 | 大多数情况 |
+| Identity | number | name |
+| Remove middle item | later items shift and get recreated | only that item changes |
+| Use for | simple switches, fixed counts | most cases |
 
 ---
 
-## 为什么 count 会连锁重建
+## Why `count` shifts
 
-Terraform 用位置记人
-
-删掉 1 号，2 号变成 1 号
-
-Terraform 以为「2 号被改了」
+Terraform identifies items by position.
+Remove item 1, and item 2 becomes item 1.
+Terraform thinks item 2 changed, so it recreates it.
 
 ---
 
-## 练习
+## Exercise
 
-1. 把 teams 改成只剩 `curated`，看 plan 删掉哪个
-2. 把 count 改成 2，看 plan
+1. Change `teams` to just `curated`. Which item does the plan delete?
+2. Change `count` to 2. What does the plan show?

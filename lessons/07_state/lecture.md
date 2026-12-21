@@ -15,13 +15,13 @@
 
 这本账就是 state。
 
-## 先用 Python 类比
+## 先用 JavaScript 类比
 
-```python
-# 代码里的名字 -> 真实世界里的对象
-resource_map = {
-    "local_file.hello": "out/state-demo.txt",
-}
+```js
+// 代码里的名字 -> 真实世界里的对象
+const resourceMap = {
+  "local_file.hello": "out/state-demo.txt",
+};
 ```
 
 Terraform 比较的是三样东西：

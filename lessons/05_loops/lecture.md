@@ -6,11 +6,10 @@
 - 用 `count` 和 `for_each` 一次创建多份
 - 为什么 `for_each` 通常比 `count` 更安全
 
-## 先用 Python 类比
+## 先用 JavaScript 类比
 
-```python
-for team in ["raw", "curated"]:
-    make_file(team)
+```js
+["raw", "curated"].forEach((team) => makeFile(team));
 ```
 
 Terraform 写法：

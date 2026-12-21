@@ -6,10 +6,10 @@
 - 用 `条件 ? 值A : 值B` 代替
 - 用 `count = 0` 实现「不创建」
 
-## 先用 Python 类比
+## 先用 JavaScript 类比
 
-```python
-count = 1 if enable_logs else 0
+```js
+const count = enableLogs ? 1 : 0;
 ```
 
 Terraform 写法：

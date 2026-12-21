@@ -4,16 +4,16 @@ theme: default
 paginate: true
 ---
 
-# 第 6 课：for 表达式
+# Lesson 6: `for` Expressions
 
-像 Python 的列表推导式
+Like `Array.map` in JavaScript
 
 ---
 
-## 列表推导式
+## Array.map vs for expression
 
-```python
-[n.upper() for n in names]
+```js
+names.map((n) => n.toUpperCase());
 ```
 
 ```hcl
@@ -22,42 +22,39 @@ paginate: true
 
 ---
 
-## 字典形式
+## Object form
 
-```python
-{n: len(n) for n in names}
+```js
+Object.fromEntries(names.map((n) => [n, n.length]));
 ```
 
 ```hcl
 { for n in var.names : n => length(n) }
 ```
 
-`=>` 读作「键对值」
+`=>` means "key maps to value".
 
 ---
 
-## for 表达式 vs for_each
+## `for` expression vs `for_each`
 
-| | for 表达式 | for_each |
+| | for expression | for_each |
 |---|---|---|
-| 作用 | 算出一个值 | 创建资源 |
-| 位置 | locals / output | resource / module |
+| Does | computes a value | creates real resources |
+| Used in | locals, output | resource, module |
 
-一句话：for 表达式算结果，for_each 去创建
-
----
-
-## output 是什么
-
-= 对外显示的结果
-
-类似 Python 的 `return`
-
-运行 apply 后显示在终端
+**One line:** for expressions compute. for_each creates.
 
 ---
 
-## 练习
+## `output`
 
-1. 改 names，看 output
-2. 加一行过滤：`if length(n) > 3`
+- Shows a value after `apply`
+- Like a function's `return`
+
+---
+
+## Exercise
+
+1. Change `names` and read the outputs
+2. Add a filter: `if length(n) > 3`

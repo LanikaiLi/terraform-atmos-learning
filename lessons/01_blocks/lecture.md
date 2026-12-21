@@ -6,10 +6,10 @@
 - 每个 block 里面有 **argument（参数）**，格式是 `名字 = 值`
 - 学会读懂第一个完整的 Terraform 文件
 
-## 先用 Python 类比
+## 先用 JavaScript 类比
 
-```python
-hello = LocalFile(filename="out/hello.txt", content="Hello from Terraform")
+```js
+const hello = new LocalFile({ filename: "out/hello.txt", content: "Hello from Terraform" });
 ```
 
 在 Terraform 里，同样的意思写成：
@@ -21,12 +21,12 @@ resource "local_file" "hello" {
 }
 ```
 
-| Terraform 里的部分 | 白话解释 | Python 对应 |
+| Terraform 里的部分 | 白话解释 | JavaScript 对应 |
 |---|---|---|
-| `resource` | 这个 block 的类型：我要创建一个东西 | 调用一个类 |
-| `"local_file"` | 要创建的东西的种类 | 类的名字 |
-| `"hello"` | 你给它起的本地名字，之后代码里引用它用这个名字 | 变量名 |
-| `filename = ...` | 参数：文件名 | 构造函数的参数 |
+| `resource` | 这个 block 的类型：我要创建一个东西 | `new` 一个 class |
+| `"local_file"` | 要创建的东西的种类 | class 的名字 |
+| `"hello"` | 你给它起的本地名字，之后代码里引用它用这个名字 | `const` 变量名 |
+| `filename = ...` | 参数：文件名 | 构造函数的参数对象 |
 
 ## 什么是 provider（提供者）
 

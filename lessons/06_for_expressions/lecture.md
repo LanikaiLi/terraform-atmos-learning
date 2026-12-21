@@ -6,10 +6,10 @@
 - 和第 5 课的 `for_each` 有什么不同
 - `output` 是什么，怎么把结果显示出来
 
-## 先用 Python 类比
+## 先用 JavaScript 类比
 
-```python
-upper_names = [n.upper() for n in names]
+```js
+const upperNames = names.map((n) => n.toUpperCase());
 ```
 
 Terraform 写法：
@@ -28,7 +28,7 @@ upper_names = [for n in var.names : upper(n)]
 [for n in var.names : upper(n)]
 ```
 
-像 Python 的 `[ ... for n in names ]`。
+像 JavaScript 的 `names.map((n) => ...)`。
 
 **形式二：生成字典（map）**
 
@@ -36,7 +36,7 @@ upper_names = [for n in var.names : upper(n)]
 { for n in var.names : n => length(n) }
 ```
 
-像 Python 的 `{ n: len(n) for n in names }`。注意中间的 `=>`，它的意思是「键 => 值」。
+像 JavaScript 的 `Object.fromEntries(names.map((n) => [n, n.length]))`。注意中间的 `=>`，它的意思是「键 => 值」。
 
 ## for 表达式和 for_each 的区别
 
@@ -54,7 +54,7 @@ upper_names = [for n in var.names : upper(n)]
 
 `output` 是「对外展示结果」。运行 `terraform apply` 后，它会在终端打印出来。
 
-Python 类比：函数的 `return`。
+JavaScript 类比：函数的 `return`。
 
 ```hcl
 output "upper_names" {
@@ -74,7 +74,7 @@ terraform plan
 plan 里会直接显示两个 output 的值。然后：
 
 1. 把 `names` 改成你自己的几个名字，看 output 变化
-2. 在 `locals` 里加一行：`long_names = [for n in var.names : n if length(n) > 3]`，并加一个 output 显示它。这是 `for` 表达式加过滤条件，类似 Python 的 `if`
+2. 在 `locals` 里加一行：`long_names = [for n in var.names : n if length(n) > 3]`，并加一个 output 显示它。这是 `for` 表达式加过滤条件，类似 JavaScript `filter` 里的条件
 
 ## 常见错误
 
@@ -84,5 +84,5 @@ plan 里会直接显示两个 output 的值。然后：
 
 ## 小测验
 
-1. `[for n in var.names : upper(n)]` 对应的 Python 是什么？
+1. `[for n in var.names : upper(n)]` 对应的 JavaScript 是什么？
 2. 你想算出一个新的列表，用 for 表达式还是 for_each？

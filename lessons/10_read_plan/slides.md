@@ -4,48 +4,46 @@ theme: default
 paginate: true
 ---
 
-# 第 10 课：读懂 plan
+# Lesson 10: Reading the Plan
 
-像读 git diff
+Like reading `git diff`
 
 ---
 
-## 四个符号
+## Four symbols
 
-- `+` 新建
-- `~` 原地修改
-- `-/+` 删掉重建（最危险）
-- `-` 删除
+- `+` create
+- `~` update in place
+- `-/+` delete and recreate (most dangerous)
+- `-` delete
 
 ---
 
 ## forces replacement
 
-这个参数云端不能原地改
-
-只能删掉重建
+The cloud cannot change this attribute in place.
+Terraform must delete and recreate.
 
 ---
 
 ## known after apply
 
-要等 apply 才知道的值
-
-通常正常，不用慌
-
----
-
-## 读 plan 的顺序
-
-1. 看最后一行的汇总
-2. destroy 不是 0 就逐行看
-3. 找 forces replacement
-4. 确认每个变化都是预期的
+The value is only known after apply, such as an ID.
+Usually normal.
 
 ---
 
-## 练习
+## Reading order
 
-1. 改 content，看 `~`
-2. 改 filename，看 `-/+`
-3. 不改代码，看 No changes
+1. Read the summary line: `Plan: X to add, Y to change, Z to destroy`
+2. If destroy is not 0, read each deletion
+3. Search for `forces replacement`
+4. Confirm every change is expected
+
+---
+
+## Exercise
+
+1. Change `content`: expect `~`
+2. Change `filename`: expect `-/+` with `forces replacement`
+3. Change nothing: expect "No changes"

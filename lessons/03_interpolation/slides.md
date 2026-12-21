@@ -4,14 +4,14 @@ theme: default
 paginate: true
 ---
 
-# 第 3 课：字符串插值和引用
+# Lesson 3: Interpolation and References
 
 ---
 
-## 插值 = f-string
+## `${ }` = template literal
 
-```python
-f"out/summary-{env}.txt"
+```js
+`out/summary-${env}.txt`
 ```
 
 ```hcl
@@ -20,44 +20,41 @@ f"out/summary-{env}.txt"
 
 ---
 
-## 引用另一个 resource
+## Reference another resource
 
 ```hcl
 content = local_file.summary.content
 ```
 
-意思：我的 content 等于 summary 的 content
+Meaning: my `content` equals the `content` of `summary`.
 
 ---
 
-## 依赖是自动算出来的
+## Dependencies are automatic
 
-Terraform 看到你用了 summary 的值
-
-它会自动决定：先建 summary，再建 copy
-
-你不用写顺序
+Terraform sees that the copy uses `summary`.
+It creates `summary` first.
+You do not write the order.
 
 ---
 
-## 常用函数
+## Built-in values
 
-- `basename(path)`：取文件名
-- `upper("dev")`：转大写
-- `length(list)`：求长度
-
----
-
-## path.module
-
-= 当前文件夹的路径
-
-`${path.module}/out/hello.txt` = 当前文件夹下的 out/hello.txt
+- `path.module`: the folder where this `.tf` file lives. Like Node's `__dirname`.
+- Nothing to declare. Terraform provides it.
 
 ---
 
-## 练习
+## Functions
 
-1. `terraform plan`，看 copy 的 content
-2. `terraform plan -var 'env=prod'`，看文件名变化
-3. 把 copy 的 content 改成固定文字，看依赖是否消失
+- `basename(path)`: file name part
+- `upper("dev")`: uppercase
+- `length(list)`: count items
+
+---
+
+## Exercise
+
+1. Run `terraform plan` and read `copy_of_summary`
+2. Run `terraform plan -var 'env=prod'` and watch the file name change
+3. Hard-code the copy's `content`. Does the dependency disappear?

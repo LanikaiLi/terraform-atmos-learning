@@ -4,58 +4,53 @@ theme: default
 paginate: true
 ---
 
-# 第 7b 课：为什么需要账本
+# Lesson 7b: Why Do We Need State?
 
-用四个实验证明
-
----
-
-## 账本的三个角色
-
-- 代码：我想要什么
-- 账本：我建过什么
-- 真实世界：现在是什么
+Four experiments
 
 ---
 
-## 实验 1：名字和真实东西的对应
+## Three sources of truth
 
-真实文件没有「我是 report」的标签
-
-账本把名字和文件连起来
-
----
-
-## 实验 2：删掉代码
-
-删掉 `notes` 块，plan 显示 `-`
-
-账本记得「这是我建的」，所以敢删
+- Code: what I **want**
+- State: what I **created** last time
+- Real world: what **exists** now
 
 ---
 
-## 实验 3：真实世界被手动改
+## Experiment 1: name -> real object
 
-代码没变，plan 仍显示 `~`
-
-说明 plan 比较的是真实世界
-
----
-
-## 实验 4：账本丢了
-
-plan 显示 `+`，以为什么都不存在
-
-真实文件还在，但 Terraform 不知道它是自己建的
-
-（只在练习文件夹做，做完要挪回来）
+Real files have no label saying "I am report".
+State connects the code name to the file.
 
 ---
 
-## 结论
+## Experiment 2: delete from code
 
-- 代码：想要什么
-- 账本：建过什么
-- 真实世界：现在是什么
+Delete the `notes` block. The plan shows `-`.
 
-缺了账本，无法判断「这个东西是不是我管的」
+State remembers Terraform created `notes`, so it is safe to delete.
+
+---
+
+## Experiment 3: change the real world by hand
+
+Code and state do not change, but the plan still shows `~`.
+
+The plan compares code against the real world.
+
+---
+
+## Experiment 4: lose the state file
+
+Rename `terraform.tfstate`. The plan shows `+`.
+
+Terraform thinks nothing exists. It would overwrite real files.
+
+Only do this in the practice folder. Move the file back afterward.
+
+---
+
+## Takeaway
+
+Without state, Terraform cannot tell "mine" from "not mine".

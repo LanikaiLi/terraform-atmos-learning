@@ -7,17 +7,17 @@
 - 「覆盖」是什么意思，谁优先
 - 怎么判断最终生效的值
 
-## 先用 Python 类比
+## 先用 JavaScript 类比
 
-```python
-# catalog：共同的默认值
-DEFAULTS = {"greeting": "Default greeting from catalog"}
+```js
+// catalog：共同的默认值
+const DEFAULTS = { greeting: "Default greeting from catalog" };
 
-# dev：继承默认值，但覆盖一个
-dev = {**DEFAULTS, "greeting": "Hello from dev (overrides catalog)"}
+// dev：继承默认值，但覆盖一个
+const dev = { ...DEFAULTS, greeting: "Hello from dev (overrides catalog)" };
 
-# prod：只用默认值
-prod = {**DEFAULTS}
+// prod：只用默认值
+const prod = { ...DEFAULTS };
 ```
 
 - `catalog/` = 共同的默认配置

@@ -6,10 +6,10 @@
 - 引用另一个 resource 的属性
 - Terraform 怎么自动决定先创建谁
 
-## 先用 Python 类比
+## 先用 JavaScript 类比
 
-```python
-filename = f"out/summary-{env}.txt"
+```js
+const filename = `out/summary-${env}.txt`;
 ```
 
 Terraform 写法：
@@ -18,7 +18,7 @@ Terraform 写法：
 filename = "out/summary-${var.env}.txt"
 ```
 
-`${ }` 就是 Python 的 `{ }`，只不过 Terraform 是在字符串外面包一层 `"..."`。
+`${ }` 和 JavaScript 模板字符串里的 `${ }` 一样，只不过 Terraform 要把它放在双引号字符串里。
 
 ## 引用另一个 resource
 
@@ -30,10 +30,10 @@ resource "local_file" "copy_of_summary" {
 
 这一行的意思是：「我的 content 等于 `local_file.summary` 那个东西的 content」。
 
-Python 类比：
+JavaScript 类比：
 
-```python
-copy.content = summary.content
+```js
+copy.content = summary.content;
 ```
 
 ## 依赖关系是自动的
@@ -46,11 +46,11 @@ copy.content = summary.content
 
 ## 常用的内置函数
 
-| 函数 | 作用 | Python 对应 |
+| 函数 | 作用 | JavaScript 对应 |
 |---|---|---|
-| `basename(path)` | 取文件名部分 | `os.path.basename` |
-| `upper("dev")` | 转大写 | `"dev".upper()` |
-| `length(list)` | 长度 | `len()` |
+| `basename(path)` | 取文件名部分 | `path.basename` |
+| `upper("dev")` | 转大写 | `"dev".toUpperCase()` |
+| `length(list)` | 长度 | `.length` |
 
 ## 特殊变量 `path.module`
 
@@ -78,5 +78,5 @@ terraform plan
 
 ## 小测验
 
-1. `"logs-${var.env}"` 里 `${ }` 相当于 Python 的什么？
+1. `"logs-${var.env}"` 里 `${ }` 相当于 JavaScript 的什么？
 2. 为什么 `copy_of_summary` 不需要写「先创建 summary」？

@@ -4,52 +4,51 @@ theme: default
 paginate: true
 ---
 
-# 第 4 课：条件判断
+# Lesson 4: Conditionals
 
 ---
 
-## Terraform 没有 if / else
+## No `if / else` statements
 
-用 `? :` 代替
+Terraform uses a ternary expression:
 
 ```hcl
 count = var.enable_logs ? 1 : 0
 ```
 
----
-
-## 读法
-
-```
-条件 ? 条件为真时的值 : 条件为假时的值
-```
+Read it as: `condition ? if_true : if_false`
 
 ---
 
-## Python 对应
+## JavaScript comparison
 
-```python
-count = 1 if enable_logs else 0
+```js
+const count = enableLogs ? 1 : 0;
 ```
 
----
-
-## count 是开关
-
-- `count = 1`：建一份
-- `count = 0`：一份都不建
+Same idea.
 
 ---
 
-## 注意 [0]
+## `count` works as an on/off switch
 
-被 count 控制的资源是列表
-
-访问要写 `local_file.optional_log[0]`
+- `count = 1`: create one
+- `count = 0`: create none
 
 ---
 
-## 练习
+## Index a resource with `count`
+
+With `count`, the resource is a list.
+Access it with `[0]`:
+
+```hcl
+local_file.optional_log[0].filename
+```
+
+---
+
+## Exercise
 
 1. `terraform plan -var 'enable_logs=false'`
-2. 看 optional_log 是否从计划中消失
+2. Check that `optional_log` disappears from the plan

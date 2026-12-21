@@ -4,56 +4,57 @@ theme: default
 paginate: true
 ---
 
-# 第 12 课：Atmos 目录结构
+# Lesson 12: Atmos Structure
 
 ---
 
-## Atmos 是什么
+## What Atmos does
 
-Terraform 只管一个环境
-
-Atmos 负责：同一份代码，在不同环境用不同参数跑
-
----
-
-## Python 类比
-
-- component = 函数（代码）
-- stack = 每个环境传的参数
-- Atmos = 组合并运行
+Terraform manages one environment.
+Atmos runs the same code across many environments with different inputs.
 
 ---
 
-## 三个核心位置
+## Analogy
 
-- `atmos.yaml`：总设置
-- `components/terraform/`：Terraform 代码
-- `stacks/`：环境配置（YAML）
+- Component = function (the code)
+- Stack = arguments for each environment
+- Atmos = calls the function with each stack's arguments
 
 ---
 
-## 关键对应
+## Three places
 
-stack 里的 `vars` → component 里的 `variable`
+- `atmos.yaml`: global settings
+- `components/terraform/`: Terraform code
+- `stacks/`: YAML files with environment values
+
+---
+
+## Key link
+
+Stack `vars` become component `variable` values.
 
 ---
 
 ## name_pattern
 
-stack 的名字来自 `stage` 变量
+`name_pattern: "{stage}"` names each stack by its `stage` value.
 
-`stage: dev` → stack 叫 dev
-
----
-
-## 运行
-
-`atmos terraform plan <component> -s <stack>`
+`stage: dev` gives a stack called `dev`.
 
 ---
 
-## 练习
+## Run it
 
-1. 运行 dev 的 plan
-2. 改 greeting，看变化
-3. 加 prod.yaml，运行 prod
+```
+atmos terraform plan greeting_file -s dev
+```
+
+---
+
+## Exercise
+
+1. Plan the dev stack
+2. Change the greeting, plan again
+3. Add `prod.yaml` and plan prod

@@ -2,23 +2,24 @@
 
 ## 这节课学什么
 
-- module 是什么，对应 Python 的什么
+- module 是什么，对应 JavaScript 的什么
 - `source`、输入变量、输出值怎么连起来
 - 为什么 Atmos 的 component 本质上就是一个 module
 
-## 先用 Python 类比
+## 先用 JavaScript 类比
 
-```python
-# greeting_file.py
-def make_greeting_file(filename, greeting):
-    ...
-    return filename
+```js
+// greeting_file.js
+export function makeGreetingFile({ filename, greeting }) {
+  // ...
+  return filename;
+}
 
-# main.py
-path = make_greeting_file(filename="out/module-demo.txt", greeting="Hello")
+// main.js
+const path = makeGreetingFile({ filename: "out/module-demo.txt", greeting: "Hello" });
 ```
 
-- `modules/greeting_file/` 就是那个 `.py` 文件，是一个可复用的函数
+- `modules/greeting_file/` 就是那个 `.js` 文件，是一个可复用的函数
 - `module "greeting" { ... }` 就是调用它
 - 传进去的参数是输入变量（variable）
 - 返回的值是输出（output）

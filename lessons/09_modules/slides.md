@@ -4,48 +4,55 @@ theme: default
 paginate: true
 ---
 
-# 第 9 课：Module
+# Lesson 9: Modules
 
-可复用的函数
+A reusable function
 
 ---
 
-## Python 类比
+## JavaScript comparison
 
-```python
-def make_greeting_file(filename, greeting): ...
+```js
+// greetingFile.js
+export function makeGreetingFile({ filename, greeting }) { /* ... */ }
+
+// main.js
+const path = makeGreetingFile({ filename: "out/demo.txt", greeting: "Hi" });
 ```
 
-- 模块 = 函数定义
-- `module "x" { }` = 调用函数
+---
+
+## Three parts
+
+- Inputs: `variable` blocks
+- Work: `resource` blocks
+- Outputs: `output` blocks
 
 ---
 
-## 三部分
+## Calling a module
 
-- 输入：`variable`
-- 创建：`resource`
-- 输出：`output`
+```hcl
+module "greeting" {
+  source   = "./modules/greeting_file"
+  filename = "..."
+  greeting = "..."
+}
+```
 
----
-
-## 外部怎么用
-
-- 传参：在 `module` 块里写
-- 取结果：`module.greeting.file_path`
-
----
-
-## Atmos 的 component
-
-本质上就是 module
-
-Atmos 替你调用它
+Read a result: `module.greeting.file_path`
 
 ---
 
-## 练习
+## Atmos components are modules
 
-1. apply 后找到 out 里的文件
-2. 改 greeting，看 plan
-3. 加一个 output 引用模块结果
+Atmos calls the module for you.
+Stacks provide the inputs.
+
+---
+
+## Exercise
+
+1. Apply and find `out/module-demo.txt`
+2. Change `greeting`, check for `~` vs `-/+`
+3. Add an output that reads `module.greeting.file_path`
