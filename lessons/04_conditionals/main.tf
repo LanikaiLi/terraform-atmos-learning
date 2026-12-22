@@ -8,7 +8,7 @@ terraform {
 
 variable "enable_logs" {
   type    = bool
-  default = true
+  default = false
 }
 
 resource "local_file" "optional_log" {
