@@ -27,6 +27,7 @@ Each lesson is its own folder. Work through them in numeric order.
 | 3 | lessons/03_interpolation | String interpolation and references |
 | 4 | lessons/04_conditionals | Conditionals with `? :` |
 | 5 | lessons/05_loops | Loops with `count` and `for_each` |
+| 5b | lessons/05b_count_vs_for_each | When to use `count` vs `for_each` (business view) |
 | 6 | lessons/06_for_expressions | `for` expressions and outputs |
 | 7 | lessons/07_state | State file, renaming, and `moved` blocks |
 | 7b | lessons/07b_why_state | Why state is needed (four experiments) |
