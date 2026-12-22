@@ -32,6 +32,7 @@ Each lesson is its own folder. Work through them in numeric order.
 | 7b | lessons/07b_why_state | Why state is needed (four experiments) |
 | 8 | lessons/08_versions | Version constraints and the lock file |
 | 9 | lessons/09_modules | Modules |
+| 9b | lessons/09b_outputs | Outputs end to end: who reads them and how |
 | 10 | lessons/10_read_plan | Reading plan output |
 | 11 | lessons/11_remote_state | Remote state and locking (conceptual) |
 | 12 | lessons/12_atmos_structure | Atmos directory structure and running it |
