@@ -32,10 +32,11 @@ Terraform 的代码是用来**描述**状态的，不是用来**执行**步骤�
 
 ## 用 count 做开关
 
-`count` 是「创建几份」。
+`count` 是 Terraform 内置的通用参数，**所有** `resource` 都能写它，用来决定这个资源要创建几份：
 
-- `count = 1`：创建一份
 - `count = 0`：一份都不创建
+- `count = 1`：创建一份
+- `count = 3`：创建三份
 
 所以：
 
@@ -45,15 +46,36 @@ count = var.enable_logs ? 1 : 0
 
 意思是：开关打开就创建一份，关上就一份都不创建。
 
-## 访问被 count 控制的资源
-
-因为 `count` 会变成一个列表，访问时要带上 `[0]`：
+如果 `count` 大于 1，在资源**内部**可以用 `count.index`（从 0 开始的编号：`0, 1, 2...`）来区分每一份，避免多个实例互相覆盖：
 
 ```hcl
-local_file.optional_log[0].filename
+resource "local_file" "log" {
+  count    = 3
+  filename = "${path.module}/out/log-${count.index}.txt" # log-0.txt, log-1.txt, log-2.txt
+  content  = "logs are on"
+}
 ```
 
-这是新手最常错的地方之一，后面会在第 5 课再讲。
+## 访问被 count 控制的资源
+
+注意区分**内部**和**外部**：
+
+- **资源内部**：用 `count.index` 拿到当前这一份的编号（0, 1, 2...）。
+- **资源外部**（比如在另一个 `resource` 或 `output` 里引用它）：只要一个资源写了 `count`，哪怕 `count = 1`，它就变成了一个**列表**，不能再直接写 `local_file.optional_log.filename`，必须带上下标 `[0]`：
+
+```hcl
+# ❌ 报错：因为 optional_log 加了 count，它现在是个列表
+# content = local_file.optional_log.filename
+
+# ✅ 正确：取第 0 份
+content = local_file.optional_log[0].filename
+```
+
+这就像 JavaScript 里，哪怕数组里只有 1 个元素 `[file]`，你也得写 `files[0].filename`，不能写 `files.filename`。
+
+> 注意：如果 `count = 0`，列表是空的，直接写 `[0]` 会报错（越界）。实际项目里外部引用时通常也要配合条件判断。
+
+这一块是新手最常错的地方之一，后面会在第 5 课再讲。
 
 ## 动手练习
 
